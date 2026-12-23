@@ -4,6 +4,8 @@
 
 Store brands ended 2017 with more of the bread aisle than they started with. This project measures where, tests which promotions help, and delivers the same tested numbers to Power BI, Tableau and Excel.
 
+**[Live Tableau dashboard](https://public.tableau.com/app/profile/shivam.pande7472/viz/BreadGrowth/Breadcategorygrowth)** · [One-page memo](reports/memo.md)
+
 It uses real purchases: 1.47 million transactions from 2,469 US grocery households, and 20.9 million promotion records.
 
 ![Store-brand share by week](reports/share_trend.png)
@@ -21,9 +23,9 @@ The [one-page memo](reports/memo.md) covers recommendations and limits.
 
 ## Dashboards
 
-**Tableau:** one page for sales and marketing.
+**Tableau:** one page for sales and marketing. [Open the live dashboard](https://public.tableau.com/app/profile/shivam.pande7472/viz/BreadGrowth/Breadcategorygrowth).
 
-![Tableau dashboard](screenshots/tableau-dashboard.jpg)
+[![Tableau dashboard](screenshots/tableau-dashboard.jpg)](https://public.tableau.com/app/profile/shivam.pande7472/viz/BreadGrowth/Breadcategorygrowth)
 
 **Power BI:** category overview with a segment filter.
 
