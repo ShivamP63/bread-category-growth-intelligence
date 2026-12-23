@@ -1,0 +1,7 @@
+issue,rows_affected,treatment
+Bread promotion keys listed more than once,176,"Merged into one row per product, store and week"
+Bread rows with zero units or zero sales,81,Left out of sales and price metrics
+Bread sales in partial weeks 1 and 53,855,"Kept in the fact table, left out of trends and headline metrics"
+Products filed under bread that are not bread,3,Left out through the segment map
+Sales with no matching product,4836,Left out: brand and category are unknown
+Stores with no promotion tracking,345,Left out of promotion analysis: no record is not the same as no promotion

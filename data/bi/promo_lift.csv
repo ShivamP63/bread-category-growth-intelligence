@@ -1,0 +1,7 @@
+brand_type,promo_type,lift_ratio,products,promoted_weeks,units,ci_low,ci_high
+National,Flyer only,1.724083,58,537,184,1.32242,2.41696
+Private,Flyer only,1.200901,50,7795,3356,1.13856,1.302602
+National,Display only,1.301451,121,5779,2574,1.143685,1.559855
+Private,Display only,1.12817,67,8353,5086,1.07378,1.27393
+National,Flyer and display,2.368623,32,334,285,1.710224,4.577781
+Private,Flyer and display,1.472022,39,3957,3355,1.310339,1.819361

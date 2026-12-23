@@ -1,0 +1,52 @@
+version: 2
+models:
+  - name: dim_product
+    description: Bread products with brand type and reporting segment.
+    columns:
+      - name: product_id
+        data_tests: [unique, not_null]
+      - name: brand_type
+        data_tests:
+          - accepted_values: {arguments: {values: [National, Private]}}
+      - name: segment
+        data_tests: [not_null]
+  - name: dim_week
+    description: Shopping weeks. Quarters are 13-week blocks; Q4 has 12.
+    columns:
+      - name: week
+        data_tests: [unique, not_null]
+  - name: dim_store
+    columns:
+      - name: store_id
+        data_tests: [unique, not_null]
+  - name: dim_household
+    description: Households in the panel. Demographics are known for 801 of them.
+    columns:
+      - name: household_id
+        data_tests: [unique, not_null]
+  - name: fct_bread_sales
+    description: One row per bread product per basket.
+    columns:
+      - name: product_id
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('dim_product'), field: product_id}}
+      - name: store_id
+        data_tests:
+          - relationships: {arguments: {to: ref('dim_store'), field: store_id}}
+      - name: household_id
+        data_tests:
+          - relationships: {arguments: {to: ref('dim_household'), field: household_id}}
+      - name: week
+        data_tests:
+          - relationships: {arguments: {to: ref('dim_week'), field: week}}
+  - name: fct_promo_panel
+    description: One row per product, store and full week, including weeks with no sales.
+    columns:
+      - name: promo_type
+        data_tests:
+          - accepted_values: {arguments: {values: [No promotion, Flyer only, Display only, Flyer and display]}}
+  - name: mart_metrics
+    description: Headline metrics by quarter, segment and brand type. The only place metric formulas are defined.
+  - name: data_quality_log
+    description: Source data issues, row counts and treatment.

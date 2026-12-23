@@ -1,0 +1,11 @@
+dbt-core==1.12.8
+dbt-duckdb==1.12.0
+duckdb==2.0.1
+matplotlib==3.11.2
+numpy==2.5.3
+openpyxl==3.1.5
+pandas==3.0.5
+pyarrow==27.0.0
+pyreadr==0.5.9
+pytest==9.1.1
+tableauhyperapi==0.0.27579

@@ -1,0 +1,15 @@
+name: bread_growth
+version: "1.0.0"
+profile: bread_growth
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+vars:
+  raw_path: "../data/raw"
+  # Week 1 holds one day and week 53 is cut short, so trends use weeks 2 to 52.
+  first_full_week: 2
+  last_full_week: 52
+models:
+  bread_growth:
+    staging: {+materialized: view}
+    marts: {+materialized: table}

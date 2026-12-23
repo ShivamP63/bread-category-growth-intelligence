@@ -1,0 +1,577 @@
+{
+  "compatibilityLevel": 1600,
+  "model": {
+    "culture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "sourceQueryCulture": "en-US",
+    "tables": [
+      {
+        "name": "Sales",
+        "columns": [
+          {
+            "name": "Household ID",
+            "dataType": "string",
+            "sourceColumn": "household_id",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Product ID",
+            "dataType": "string",
+            "sourceColumn": "product_id",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Store ID",
+            "dataType": "string",
+            "sourceColumn": "store_id",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Week",
+            "dataType": "int64",
+            "sourceColumn": "week",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Sale date",
+            "dataType": "dateTime",
+            "sourceColumn": "sale_date",
+            "summarizeBy": "none",
+            "formatString": "yyyy-mm-dd"
+          },
+          {
+            "name": "Units sold",
+            "dataType": "double",
+            "sourceColumn": "units",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Sales amount",
+            "dataType": "double",
+            "sourceColumn": "sales",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "List sales amount",
+            "dataType": "double",
+            "sourceColumn": "list_sales",
+            "summarizeBy": "none",
+            "isHidden": true
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Sales",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(Web.Contents(DataUrl, [RelativePath = \"sales.csv\"]), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                "    Typed = Table.TransformColumnTypes(Headers, {{\"household_id\", type text}, {\"product_id\", type text}, {\"store_id\", type text}, {\"week\", Int64.Type}, {\"sale_date\", type date}, {\"units\", type number}, {\"sales\", type number}, {\"list_sales\", type number}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Sales",
+            "expression": "SUM(Sales[Sales amount])",
+            "formatString": "\\$#,0",
+            "description": "Dollars the retailer received."
+          },
+          {
+            "name": "Units",
+            "expression": "SUM(Sales[Units sold])",
+            "formatString": "#,0",
+            "description": "Packages sold."
+          },
+          {
+            "name": "Buying households",
+            "expression": "DISTINCTCOUNT(Sales[Household ID])",
+            "formatString": "#,0",
+            "description": "Households that bought at least once."
+          },
+          {
+            "name": "Store-brand share",
+            "expression": "DIVIDE(CALCULATE([Sales], 'Product'[Brand type] = \"Private\"), CALCULATE([Sales], REMOVEFILTERS('Product'[Brand type])))",
+            "formatString": "0.0%",
+            "description": "Store-brand dollars as a share of all bread dollars."
+          },
+          {
+            "name": "Dollar share",
+            "expression": "DIVIDE([Sales], CALCULATE([Sales], REMOVEFILTERS('Product'[Brand type])))",
+            "formatString": "0.0%",
+            "description": "Share of dollars within the selected segment and period."
+          },
+          {
+            "name": "Average price",
+            "expression": "DIVIDE([Sales], [Units])",
+            "formatString": "\\$#,0.00",
+            "description": "Average price paid per package."
+          },
+          {
+            "name": "Discount rate",
+            "expression": "DIVIDE(SUM(Sales[List sales amount]) - [Sales], SUM(Sales[List sales amount]))",
+            "formatString": "0.0%",
+            "description": "Store discount as a share of list value."
+          },
+          {
+            "name": "Penetration",
+            "expression": "DIVIDE([Buying households], COUNTROWS(ALL(Household)))",
+            "formatString": "0.0%",
+            "description": "Share of panel households that bought."
+          },
+          {
+            "name": "Share change Q1 to Q4",
+            "expression": "CALCULATE([Store-brand share], Weeks[Quarter] = \"Q4\") - CALCULATE([Store-brand share], Weeks[Quarter] = \"Q1\")",
+            "formatString": "+0.0%;-0.0%;0.0%",
+            "description": "Change in store-brand share, in share points."
+          }
+        ]
+      },
+      {
+        "name": "Product",
+        "columns": [
+          {
+            "name": "Product ID",
+            "dataType": "string",
+            "sourceColumn": "product_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Manufacturer ID",
+            "dataType": "string",
+            "sourceColumn": "manufacturer_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Brand type",
+            "dataType": "string",
+            "sourceColumn": "brand_type",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Segment",
+            "dataType": "string",
+            "sourceColumn": "segment",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Product type",
+            "dataType": "string",
+            "sourceColumn": "product_type",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Product",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(Web.Contents(DataUrl, [RelativePath = \"product.csv\"]), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                "    Typed = Table.TransformColumnTypes(Headers, {{\"product_id\", type text}, {\"manufacturer_id\", type text}, {\"brand_type\", type text}, {\"segment\", type text}, {\"product_type\", type text}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Weeks",
+        "columns": [
+          {
+            "name": "Week",
+            "dataType": "int64",
+            "sourceColumn": "week",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Week start",
+            "dataType": "dateTime",
+            "sourceColumn": "week_start",
+            "summarizeBy": "none",
+            "formatString": "yyyy-mm-dd"
+          },
+          {
+            "name": "Quarter",
+            "dataType": "string",
+            "sourceColumn": "period",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Weeks",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(Web.Contents(DataUrl, [RelativePath = \"week.csv\"]), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                "    Typed = Table.TransformColumnTypes(Headers, {{\"week\", Int64.Type}, {\"week_start\", type date}, {\"period\", type text}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Household",
+        "columns": [
+          {
+            "name": "Household ID",
+            "dataType": "string",
+            "sourceColumn": "household_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Age",
+            "dataType": "string",
+            "sourceColumn": "age",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Income",
+            "dataType": "string",
+            "sourceColumn": "income",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Household size",
+            "dataType": "string",
+            "sourceColumn": "household_size",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Kids",
+            "dataType": "string",
+            "sourceColumn": "kids_count",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Household",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(Web.Contents(DataUrl, [RelativePath = \"household.csv\"]), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                "    Typed = Table.TransformColumnTypes(Headers, {{\"household_id\", type text}, {\"age\", type text}, {\"income\", type text}, {\"household_size\", type text}, {\"kids_count\", type text}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Promo lift",
+        "columns": [
+          {
+            "name": "Brand type",
+            "dataType": "string",
+            "sourceColumn": "brand_type",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Promotion",
+            "dataType": "string",
+            "sourceColumn": "promo_type",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Lift value",
+            "dataType": "double",
+            "sourceColumn": "lift_ratio",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Products",
+            "dataType": "int64",
+            "sourceColumn": "products",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Promoted weeks",
+            "dataType": "int64",
+            "sourceColumn": "promoted_weeks",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Promoted units",
+            "dataType": "int64",
+            "sourceColumn": "units",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Low value",
+            "dataType": "double",
+            "sourceColumn": "ci_low",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "High value",
+            "dataType": "double",
+            "sourceColumn": "ci_high",
+            "summarizeBy": "none",
+            "isHidden": true
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Promo lift",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(Web.Contents(DataUrl, [RelativePath = \"promo_lift.csv\"]), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                "    Typed = Table.TransformColumnTypes(Headers, {{\"brand_type\", type text}, {\"promo_type\", type text}, {\"lift_ratio\", type number}, {\"products\", Int64.Type}, {\"promoted_weeks\", Int64.Type}, {\"units\", Int64.Type}, {\"ci_low\", type number}, {\"ci_high\", type number}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Unit lift",
+            "expression": "AVERAGE('Promo lift'[Lift value])",
+            "formatString": "0.00\"x\"",
+            "description": "Sales rate against the same product, store and quarter without promotion."
+          },
+          {
+            "name": "Interval low",
+            "expression": "AVERAGE('Promo lift'[Low value])",
+            "formatString": "0.00\"x\"",
+            "description": "Lower end of the 95% interval."
+          },
+          {
+            "name": "Interval high",
+            "expression": "AVERAGE('Promo lift'[High value])",
+            "formatString": "0.00\"x\"",
+            "description": "Upper end of the 95% interval."
+          }
+        ]
+      },
+      {
+        "name": "SQL metrics",
+        "columns": [
+          {
+            "name": "Quarter",
+            "dataType": "string",
+            "sourceColumn": "period",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Segment",
+            "dataType": "string",
+            "sourceColumn": "segment",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Brand type",
+            "dataType": "string",
+            "sourceColumn": "brand_type",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "SQL sales",
+            "dataType": "double",
+            "sourceColumn": "sales",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "SQL units",
+            "dataType": "double",
+            "sourceColumn": "units",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "SQL list sales",
+            "dataType": "double",
+            "sourceColumn": "list_sales",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "SQL households",
+            "dataType": "int64",
+            "sourceColumn": "buying_households",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "SQL dollar share",
+            "dataType": "double",
+            "sourceColumn": "dollar_share",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "SQL unit share",
+            "dataType": "double",
+            "sourceColumn": "unit_share",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "SQL average price",
+            "dataType": "double",
+            "sourceColumn": "avg_price",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "SQL discount rate",
+            "dataType": "double",
+            "sourceColumn": "discount_rate",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "SQL penetration",
+            "dataType": "double",
+            "sourceColumn": "penetration",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "SQL metrics",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(Web.Contents(DataUrl, [RelativePath = \"metrics.csv\"]), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                "    Typed = Table.TransformColumnTypes(Headers, {{\"period\", type text}, {\"segment\", type text}, {\"brand_type\", type text}, {\"sales\", type number}, {\"units\", type number}, {\"list_sales\", type number}, {\"buying_households\", Int64.Type}, {\"dollar_share\", type number}, {\"unit_share\", type number}, {\"avg_price\", type number}, {\"discount_rate\", type number}, {\"penetration\", type number}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Largest sales gap",
+            "expression": "MAXX(FILTER('SQL metrics', 'SQL metrics'[Quarter] <> \"Full year\" && 'SQL metrics'[Segment] <> \"All bread\" && 'SQL metrics'[Brand type] <> \"Total\"), VAR q = 'SQL metrics'[Quarter] VAR s = 'SQL metrics'[Segment] VAR b = 'SQL metrics'[Brand type] RETURN ABS(CALCULATE([Sales], Weeks[Quarter] = q, 'Product'[Segment] = s, 'Product'[Brand type] = b) - 'SQL metrics'[SQL sales]))",
+            "formatString": "\\$#,0.00",
+            "description": "Largest difference between the Sales measure and SQL. Should be zero."
+          },
+          {
+            "name": "Largest household gap",
+            "expression": "MAXX(FILTER('SQL metrics', 'SQL metrics'[Quarter] <> \"Full year\" && 'SQL metrics'[Segment] <> \"All bread\" && 'SQL metrics'[Brand type] <> \"Total\"), VAR q = 'SQL metrics'[Quarter] VAR s = 'SQL metrics'[Segment] VAR b = 'SQL metrics'[Brand type] RETURN ABS(CALCULATE([Buying households], Weeks[Quarter] = q, 'Product'[Segment] = s, 'Product'[Brand type] = b) - 'SQL metrics'[SQL households]))",
+            "formatString": "#,0",
+            "description": "Largest difference between the Buying households measure and SQL. Should be zero."
+          },
+          {
+            "name": "Largest share gap",
+            "expression": "MAXX(FILTER('SQL metrics', 'SQL metrics'[Quarter] <> \"Full year\" && 'SQL metrics'[Segment] <> \"All bread\" && 'SQL metrics'[Brand type] <> \"Total\"), VAR q = 'SQL metrics'[Quarter] VAR s = 'SQL metrics'[Segment] VAR b = 'SQL metrics'[Brand type] RETURN ABS(CALCULATE([Dollar share], Weeks[Quarter] = q, 'Product'[Segment] = s, 'Product'[Brand type] = b) - 'SQL metrics'[SQL dollar share]))",
+            "formatString": "0.000%",
+            "description": "Largest difference between the Dollar share measure and SQL. Should be zero."
+          },
+          {
+            "name": "Largest price gap",
+            "expression": "MAXX(FILTER('SQL metrics', 'SQL metrics'[Quarter] <> \"Full year\" && 'SQL metrics'[Segment] <> \"All bread\" && 'SQL metrics'[Brand type] <> \"Total\"), VAR q = 'SQL metrics'[Quarter] VAR s = 'SQL metrics'[Segment] VAR b = 'SQL metrics'[Brand type] RETURN ABS(CALCULATE([Average price], Weeks[Quarter] = q, 'Product'[Segment] = s, 'Product'[Brand type] = b) - 'SQL metrics'[SQL average price]))",
+            "formatString": "\\$#,0.00",
+            "description": "Largest difference between the Average price measure and SQL. Should be zero."
+          }
+        ]
+      },
+      {
+        "name": "Data quality",
+        "columns": [
+          {
+            "name": "Issue",
+            "dataType": "string",
+            "sourceColumn": "issue",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Rows affected",
+            "dataType": "int64",
+            "sourceColumn": "rows_affected",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Treatment",
+            "dataType": "string",
+            "sourceColumn": "treatment",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Data quality",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(Web.Contents(DataUrl, [RelativePath = \"data_quality.csv\"]), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                "    Typed = Table.TransformColumnTypes(Headers, {{\"issue\", type text}, {\"rows_affected\", Int64.Type}, {\"treatment\", type text}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "SalesToProduct",
+        "fromTable": "Sales",
+        "fromColumn": "Product ID",
+        "toTable": "Product",
+        "toColumn": "Product ID"
+      },
+      {
+        "name": "SalesToWeeks",
+        "fromTable": "Sales",
+        "fromColumn": "Week",
+        "toTable": "Weeks",
+        "toColumn": "Week"
+      },
+      {
+        "name": "SalesToHousehold",
+        "fromTable": "Sales",
+        "fromColumn": "Household ID",
+        "toTable": "Household",
+        "toColumn": "Household ID"
+      }
+    ],
+    "expressions": [
+      {
+        "name": "DataUrl",
+        "kind": "m",
+        "expression": "\"https://raw.githubusercontent.com/ShivamP63/bread-category-growth-intelligence/main/data/bi/\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]"
+      }
+    ],
+    "annotations": [
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "0"
+      }
+    ]
+  }
+}

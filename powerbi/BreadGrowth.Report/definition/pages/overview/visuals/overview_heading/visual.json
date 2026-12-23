@@ -1,0 +1,49 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "overview_heading",
+  "position": {
+    "x": 32,
+    "y": 16,
+    "z": 0,
+    "width": 1216,
+    "height": 76,
+    "tabOrder": 192
+  },
+  "visual": {
+    "visualType": "textbox",
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Store brands ended the year with more of the bread aisle",
+                    "textStyle": {
+                      "fontSize": "20pt",
+                      "fontWeight": "bold",
+                      "color": "#22303C"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "2,469 US households, full weeks of 2017. Private = store brand, National = all other brands.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#6B7480"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

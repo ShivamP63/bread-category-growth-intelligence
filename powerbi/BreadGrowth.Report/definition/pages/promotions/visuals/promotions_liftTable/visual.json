@@ -1,0 +1,133 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "promotions_liftTable",
+  "position": {
+    "x": 768,
+    "y": 104,
+    "z": 0,
+    "width": 480,
+    "height": 584,
+    "tabOrder": 1808
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Promo lift"
+                    }
+                  },
+                  "Property": "Promotion"
+                }
+              },
+              "queryRef": "Promo lift.Promotion",
+              "nativeQueryRef": "Promotion",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Promo lift"
+                    }
+                  },
+                  "Property": "Brand type"
+                }
+              },
+              "queryRef": "Promo lift.Brand type",
+              "nativeQueryRef": "Brand type",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Promo lift"
+                    }
+                  },
+                  "Property": "Unit lift"
+                }
+              },
+              "queryRef": "Promo lift.Unit lift",
+              "nativeQueryRef": "Unit lift"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Promo lift"
+                    }
+                  },
+                  "Property": "Interval low"
+                }
+              },
+              "queryRef": "Promo lift.Interval low",
+              "nativeQueryRef": "Interval low"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Promo lift"
+                    }
+                  },
+                  "Property": "Interval high"
+                }
+              },
+              "queryRef": "Promo lift.Interval high",
+              "nativeQueryRef": "Interval high"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Promo lift"
+                    }
+                  },
+                  "Property": "Promoted units"
+                }
+              },
+              "queryRef": "Promo lift.Promoted units",
+              "nativeQueryRef": "Promoted units",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Lift with 95% interval'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

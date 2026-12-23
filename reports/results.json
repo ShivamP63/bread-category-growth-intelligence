@@ -1,0 +1,306 @@
+{
+  "share_change": {
+    "q1_share": {
+      "value": 0.339237,
+      "ci95": [
+        0.31971,
+        0.36041
+      ]
+    },
+    "q4_share": {
+      "value": 0.376439,
+      "ci95": [
+        0.354998,
+        0.398881
+      ]
+    },
+    "change": {
+      "value": 0.037202,
+      "ci95": [
+        0.017074,
+        0.057553
+      ]
+    },
+    "within_segment": {
+      "value": 0.032373,
+      "ci95": [
+        0.015623,
+        0.05003
+      ]
+    },
+    "segment_mix": {
+      "value": 0.00483,
+      "ci95": [
+        -0.003818,
+        0.014282
+      ]
+    },
+    "Bagels and English muffins": {
+      "value": 0.059127,
+      "ci95": [
+        0.01301,
+        0.107787
+      ]
+    },
+    "Buns and rolls": {
+      "value": 0.055959,
+      "ci95": [
+        0.016282,
+        0.095368
+      ]
+    },
+    "Premium and specialty": {
+      "value": -0.021562,
+      "ci95": [
+        -0.044909,
+        0.002286
+      ]
+    },
+    "Wheat and multigrain": {
+      "value": 0.048355,
+      "ci95": [
+        0.000994,
+        0.096325
+      ]
+    },
+    "White bread": {
+      "value": 0.039406,
+      "ci95": [
+        0.007521,
+        0.069977
+      ]
+    }
+  },
+  "promo_lift": [
+    {
+      "brand_type": "National",
+      "promo_type": "Flyer only",
+      "lift_ratio": 1.724083,
+      "ci95": [
+        1.32242,
+        2.41696
+      ],
+      "products": 58,
+      "promoted_weeks": 537,
+      "units": 184
+    },
+    {
+      "brand_type": "Private",
+      "promo_type": "Flyer only",
+      "lift_ratio": 1.200901,
+      "ci95": [
+        1.13856,
+        1.302602
+      ],
+      "products": 50,
+      "promoted_weeks": 7795,
+      "units": 3356
+    },
+    {
+      "brand_type": "National",
+      "promo_type": "Display only",
+      "lift_ratio": 1.301451,
+      "ci95": [
+        1.143685,
+        1.559855
+      ],
+      "products": 121,
+      "promoted_weeks": 5779,
+      "units": 2574
+    },
+    {
+      "brand_type": "Private",
+      "promo_type": "Display only",
+      "lift_ratio": 1.12817,
+      "ci95": [
+        1.07378,
+        1.27393
+      ],
+      "products": 67,
+      "promoted_weeks": 8353,
+      "units": 5086
+    },
+    {
+      "brand_type": "National",
+      "promo_type": "Flyer and display",
+      "lift_ratio": 2.368623,
+      "ci95": [
+        1.710224,
+        4.577781
+      ],
+      "products": 32,
+      "promoted_weeks": 334,
+      "units": 285
+    },
+    {
+      "brand_type": "Private",
+      "promo_type": "Flyer and display",
+      "lift_ratio": 1.472022,
+      "ci95": [
+        1.310339,
+        1.819361
+      ],
+      "products": 39,
+      "promoted_weeks": 3957,
+      "units": 3355
+    }
+  ],
+  "promo_lift_without_quarter": [
+    {
+      "brand_type": "National",
+      "promo_type": "Flyer only",
+      "lift_ratio": 1.761045,
+      "ci95": [
+        1.384411,
+        2.287028
+      ],
+      "products": 58,
+      "promoted_weeks": 538,
+      "units": 184
+    },
+    {
+      "brand_type": "Private",
+      "promo_type": "Flyer only",
+      "lift_ratio": 1.32896,
+      "ci95": [
+        1.234835,
+        1.470615
+      ],
+      "products": 50,
+      "promoted_weeks": 7897,
+      "units": 3464
+    },
+    {
+      "brand_type": "National",
+      "promo_type": "Display only",
+      "lift_ratio": 1.36675,
+      "ci95": [
+        1.207516,
+        1.714802
+      ],
+      "products": 121,
+      "promoted_weeks": 6253,
+      "units": 2908
+    },
+    {
+      "brand_type": "Private",
+      "promo_type": "Display only",
+      "lift_ratio": 1.21519,
+      "ci95": [
+        1.128111,
+        1.411781
+      ],
+      "products": 67,
+      "promoted_weeks": 9929,
+      "units": 6367
+    },
+    {
+      "brand_type": "National",
+      "promo_type": "Flyer and display",
+      "lift_ratio": 2.905876,
+      "ci95": [
+        2.18748,
+        4.544553
+      ],
+      "products": 32,
+      "promoted_weeks": 341,
+      "units": 293
+    },
+    {
+      "brand_type": "Private",
+      "promo_type": "Flyer and display",
+      "lift_ratio": 1.661332,
+      "ci95": [
+        1.408281,
+        2.084313
+      ],
+      "products": 39,
+      "promoted_weeks": 4741,
+      "units": 4222
+    }
+  ],
+  "switching": {
+    "households": 1259,
+    "counts": {
+      "Mostly national": {
+        "Mostly national": 416,
+        "Mixed": 137,
+        "Mostly store brand": 24
+      },
+      "Mixed": {
+        "Mostly national": 93,
+        "Mixed": 175,
+        "Mostly store brand": 104
+      },
+      "Mostly store brand": {
+        "Mostly national": 18,
+        "Mixed": 85,
+        "Mostly store brand": 207
+      }
+    },
+    "stayed_rate": {
+      "Mostly national": 0.720971,
+      "Mixed": 0.47043,
+      "Mostly store brand": 0.667742
+    },
+    "national_to_store_brand": 24,
+    "store_brand_to_national": 18,
+    "mean_change": {
+      "value": 0.029549,
+      "ci95": [
+        0.01577,
+        0.042808
+      ]
+    }
+  },
+  "promo_discount": [
+    {
+      "brand_type": "National",
+      "promo_type": "Display only",
+      "discount_rate": 0.308465,
+      "sales": 4650.81
+    },
+    {
+      "brand_type": "National",
+      "promo_type": "Flyer and display",
+      "discount_rate": 0.439553,
+      "sales": 348.85
+    },
+    {
+      "brand_type": "National",
+      "promo_type": "Flyer only",
+      "discount_rate": 0.397922,
+      "sales": 308.3
+    },
+    {
+      "brand_type": "National",
+      "promo_type": "No promotion",
+      "discount_rate": 0.202483,
+      "sales": 25362.07
+    },
+    {
+      "brand_type": "Private",
+      "promo_type": "Display only",
+      "discount_rate": 0.236346,
+      "sales": 6307.88
+    },
+    {
+      "brand_type": "Private",
+      "promo_type": "Flyer and display",
+      "discount_rate": 0.300487,
+      "sales": 3811.61
+    },
+    {
+      "brand_type": "Private",
+      "promo_type": "Flyer only",
+      "discount_rate": 0.302467,
+      "sales": 3167.07
+    },
+    {
+      "brand_type": "Private",
+      "promo_type": "No promotion",
+      "discount_rate": 0.208216,
+      "sales": 9297.5
+    }
+  ]
+}

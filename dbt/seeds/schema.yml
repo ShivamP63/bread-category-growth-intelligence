@@ -1,0 +1,7 @@
+version: 2
+seeds:
+  - name: segment_map
+    description: Shared reference data. Maps source product types to five reporting segments. Types that are not bread (snack cakes, cheese spreads) are left out on purpose.
+    columns:
+      - name: product_type
+        data_tests: [unique, not_null]

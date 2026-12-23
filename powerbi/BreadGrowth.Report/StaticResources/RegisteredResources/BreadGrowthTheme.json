@@ -1,0 +1,26 @@
+{
+  "name": "BreadGrowthTheme.json",
+  "dataColors": [
+    "#1F4E79",
+    "#D9822B",
+    "#5B8DB8",
+    "#8A8F98",
+    "#A8562A",
+    "#3E7D6B"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#22303C",
+  "tableAccent": "#1F4E79",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 12,
+      "color": "#22303C"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 10,
+      "color": "#22303C"
+    }
+  }
+}
