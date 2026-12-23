@@ -24,9 +24,9 @@ TABLES = {
         ("household_id", "Household ID", "string"), ("age", "Age", "string"), ("income", "Income", "string"),
         ("household_size", "Household size", "string"), ("kids_count", "Kids", "string")]),
     "Promo lift": ("promo_lift", [
-        ("brand_type", "Brand type", "string"), ("promo_type", "Promotion", "string"), ("lift_ratio", "Lift value", "double"),
+        ("brand_type", "Brand type", "string"), ("promo_type", "Promotion", "string"), ("lift_ratio", "Lift", "double"),
         ("products", "Products", "int64"), ("promoted_weeks", "Promoted weeks", "int64"), ("units", "Promoted units", "int64"),
-        ("ci_low", "Low value", "double"), ("ci_high", "High value", "double")]),
+        ("ci_low", "95% low", "double"), ("ci_high", "95% high", "double")]),
     "SQL metrics": ("metrics", [
         ("period", "Quarter", "string"), ("segment", "Segment", "string"), ("brand_type", "Brand type", "string"),
         ("sales", "SQL sales", "double"), ("units", "SQL units", "double"), ("list_sales", "SQL list sales", "double"),
@@ -47,12 +47,10 @@ MEASURES = {
         ("Average price", "DIVIDE([Sales], [Units])", USD, "Average price paid per package."),
         ("Discount rate", "DIVIDE(SUM(Sales[List sales amount]) - [Sales], SUM(Sales[List sales amount]))", PCT, "Store discount as a share of list value."),
         ("Penetration", "DIVIDE([Buying households], COUNTROWS(ALL(Household)))", PCT, "Share of panel households that bought."),
-        ("Share change Q1 to Q4", 'CALCULATE([Store-brand share], Weeks[Quarter] = "Q4") - CALCULATE([Store-brand share], Weeks[Quarter] = "Q1")', "+0.0%;-0.0%;0.0%", "Change in store-brand share, in share points."),
+        ("Share change Q1 to Q4", '100 * (CALCULATE([Store-brand share], Weeks[Quarter] = "Q4") - CALCULATE([Store-brand share], Weeks[Quarter] = "Q1"))', '+0.0" points";-0.0" points";0.0" points"', "Change in store-brand share, in share points."),
     ],
     "Promo lift": [
-        ("Unit lift", "AVERAGE('Promo lift'[Lift value])", X, "Sales rate against the same product, store and quarter without promotion."),
-        ("Interval low", "AVERAGE('Promo lift'[Low value])", X, "Lower end of the 95% interval."),
-        ("Interval high", "AVERAGE('Promo lift'[High value])", X, "Upper end of the 95% interval."),
+        ("Unit lift", "AVERAGE('Promo lift'[Lift])", X, "Sales rate against the same product, store and quarter without promotion."),
     ],
     "SQL metrics": [
         # Recalculates each SQL row with DAX, so a changed measure or a stale load shows up here.
@@ -75,12 +73,15 @@ def save(path: Path, content: dict) -> None:
 
 def table(name: str, source: str, columns: list) -> dict:
     types = ", ".join(f'{{"{c}", {M_TYPES[t]}}}' for c, _, t in columns)
-    hidden = {"Sales amount", "List sales amount", "Units sold", "Lift value", "Low value", "High value"}
+    hidden = {"Sales amount", "List sales amount", "Units sold"}
+    formats = {"dateTime": "yyyy-mm-dd", "int64": "#,0"}
+    if name == "Promo lift":
+        formats["double"] = X
     return {
         "name": name,
         "columns": [{
             "name": label, "dataType": kind, "sourceColumn": column, "summarizeBy": "none",
-            **({"formatString": "yyyy-mm-dd"} if kind == "dateTime" else {}),
+            **({"formatString": formats[kind]} if kind in formats and label != "Week" else {}),
             **({"isHidden": True} if label in hidden or (name == "Sales" and label.endswith("ID")) else {}),
         } for column, label, kind in columns],
         "partitions": [{"name": name, "mode": "import", "source": {"type": "m", "expression": [
@@ -141,7 +142,8 @@ def visual(name, kind, box, title=None, roles=None, objects=None, sort=None) -> 
     if objects:
         body["objects"] = objects
     if title:
-        body["visualContainerObjects"] = {"title": [{"properties": {"show": lit(True), "text": lit(title)}}]}
+        body["visualContainerObjects"] = {"title": [{"properties": {
+            "show": lit(True), "text": lit(title), "fontSize": lit(12), "bold": lit(True), "fontColor": color(INK)}}]}
     return {"$schema": SCHEMA + "item/report/definition/visualContainer/2.4.0/schema.json", "name": name,
             "position": {"x": x, "y": y, "z": 0, "width": w, "height": h, "tabOrder": y * 10 + x}, "visual": body}
 
@@ -151,6 +153,13 @@ def heading(name, text, note) -> dict:
     v["visual"]["objects"] = {"general": [{"properties": {"paragraphs": [
         {"textRuns": [{"value": text, "textStyle": {"fontSize": "20pt", "fontWeight": "bold", "color": INK}}]},
         {"textRuns": [{"value": note, "textStyle": {"fontSize": "11pt", "color": GREY}}]}]}}]}
+    return v
+
+
+def note(name, box, title, lines) -> dict:
+    v = visual(name, "textbox", box)
+    run = lambda text, **style: {"textRuns": [{"value": text, "textStyle": {"fontSize": "11pt", "color": INK, **style}}]}
+    v["visual"]["objects"] = {"general": [{"properties": {"paragraphs": [run(title, fontWeight="bold"), *(run(line) for line in lines)]}}]}
     return v
 
 
@@ -169,31 +178,40 @@ def cards(items, y=104) -> list:
 
 
 def pages() -> dict:
-    labels = {"labels": [{"properties": {"show": lit(True)}}]}
+    labels = {"labels": [{"properties": {"show": lit(True), "fontSize": lit(10), "color": color(INK)}}],
+              "categoryAxis": [{"properties": {"fontSize": lit(10), "labelColor": color(INK), "showAxisTitle": lit(False), "maxMarginFactor": {"expr": {"Literal": {"Value": "40L"}}}}}],
+              "valueAxis": [{"properties": {"show": lit(False)}}]}
+    trend_axes = {"categoryAxis": [{"properties": {"fontSize": lit(10), "labelColor": color(INK), "titleText": lit("Week of 2017")}}],
+                  "valueAxis": [{"properties": {"fontSize": lit(10), "labelColor": color(INK), "start": lit(0), "showAxisTitle": lit(False)}}]}
+    grid = {"values": [{"properties": {"fontSize": lit(11)}}], "columnHeaders": [{"properties": {"fontSize": lit(11), "bold": lit(True)}}]}
     return {
         "overview": ("Category overview", [
             heading("heading", "Store brands ended the year with more of the bread aisle", "2,469 US households, full weeks of 2017. Private = store brand, National = all other brands."),
-            *cards([("Bread sales", "Sales"), ("Store-brand share", "Store-brand share"), ("Share change Q1 to Q4 (points)", "Share change Q1 to Q4"), ("Households buying bread", "Penetration")]),
+            *cards([("Bread sales", "Sales"), ("Store-brand share", "Store-brand share"), ("Share change, Q1 to Q4", "Share change Q1 to Q4"), ("Households buying bread", "Penetration")]),
             visual("segmentSlicer", "slicer", (32, 224, 1216, 64), "Segment", {"Values": ["Product.Segment"]},
                    {"data": [{"properties": {"mode": lit("Basic")}}], "general": [{"properties": {"orientation": lit(1)}}], "header": [{"properties": {"show": lit(False)}}]}),
-            visual("shareTrend", "lineChart", (32, 304, 600, 384), "Store-brand dollar share by week", {"Category": ["Weeks.Week"], "Y": ["Store-brand share"]},
-                   {"dataPoint": [{"properties": {"fill": color(ORANGE)}}]}, ("Weeks.Week", "Ascending")),
-            visual("segmentShare", "barChart", (648, 304, 600, 184), "Store-brand share by segment", {"Category": ["Product.Segment"], "Y": ["Store-brand share"]},
+            visual("shareTrend", "lineChart", (32, 296, 600, 412), "Store-brand dollar share by week", {"Category": ["Weeks.Week"], "Y": ["Store-brand share"]},
+                   {"dataPoint": [{"properties": {"fill": color(ORANGE)}, "selector": {"metadata": "Sales.Store-brand share"}}], **trend_axes}, ("Weeks.Week", "Ascending")),
+            visual("segmentShare", "barChart", (648, 296, 600, 172), "Store-brand share by segment", {"Category": ["Product.Segment"], "Y": ["Store-brand share"]},
                    {"dataPoint": [{"properties": {"fill": color(ORANGE)}}], **labels}, ("Store-brand share", "Descending")),
-            visual("priceBySegment", "clusteredBarChart", (648, 504, 600, 184), "Average price paid", {"Category": ["Product.Segment"], "Series": ["Product.Brand type"], "Y": ["Average price"]},
+            visual("priceBySegment", "clusteredBarChart", (648, 472, 600, 236), "Average price paid", {"Category": ["Product.Segment"], "Series": ["Product.Brand type"], "Y": ["Average price"]},
                    {**brand_colors(), **labels}),
         ]),
         "promotions": ("Promotions", [
-            heading("heading", "Promotions lift national brands more than store brands", "Each product is compared with itself in the same store and quarter. Observational data: lift includes the price cut that came with the promotion."),
-            visual("liftChart", "clusteredBarChart", (32, 104, 720, 584), "Unit sales against no promotion (1.00x = no change)",
+            heading("heading", "Promoted weeks went with bigger gains for national brands", "Each product is compared with itself in the same store and quarter. Observational data: lift includes the price cut that came with the promotion."),
+            visual("liftChart", "clusteredBarChart", (32, 104, 640, 584), "Unit sales against no promotion (1.00x = no change)",
                    {"Category": ["Promo lift.Promotion"], "Series": ["Promo lift.Brand type"], "Y": ["Unit lift"]}, {**brand_colors("Promo lift"), **labels}, ("Unit lift", "Descending")),
-            visual("liftTable", "tableEx", (768, 104, 480, 584), "Lift with 95% interval",
-                   {"Values": ["Promo lift.Promotion", "Promo lift.Brand type", "Unit lift", "Interval low", "Interval high", "Promo lift.Promoted units"]}),
+            visual("liftTable", "tableEx", (688, 104, 560, 260), "Lift with 95% interval",
+                   {"Values": ["Promo lift.Promotion", "Promo lift.Brand type", "Promo lift.Lift", "Promo lift.95% low", "Promo lift.95% high", "Promo lift.Promoted units"]}, grid),
+            note("reading", (688, 380, 560, 200), "How to read this", [
+                "All six intervals stay above 1.00x, so every promotion type went with higher unit sales.",
+                "The national flyer-and-display result rests on only 285 units, so its size is uncertain: 1.7x to 4.6x.",
+                "Those weeks also had deeper price cuts: about 44% off list, against 20% without promotion."]),
         ]),
         "checks": ("Data checks", [
             heading("heading", "Do these numbers match SQL?", "Every quarter, segment and brand row is recalculated in DAX and compared with the tested SQL metrics. All four gaps should be zero."),
             *cards([("Largest sales gap", "Largest sales gap"), ("Largest household gap", "Largest household gap"), ("Largest share gap", "Largest share gap"), ("Largest price gap", "Largest price gap")]),
-            visual("qualityTable", "tableEx", (32, 224, 1216, 464), "Known source data issues", {"Values": ["Data quality.Issue", "Data quality.Rows affected", "Data quality.Treatment"]}),
+            visual("qualityTable", "tableEx", (32, 224, 1216, 464), "Known source data issues", {"Values": ["Data quality.Issue", "Data quality.Rows affected", "Data quality.Treatment"]}, grid),
         ]),
     }
 

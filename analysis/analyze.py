@@ -104,6 +104,7 @@ def switching(con, rng) -> dict:
             count(distinct basket_id) filter (week > 26) as b2
         from fct_bread_sales join dim_product using (product_id) join dim_week using (week)
         where is_full_week group by all having b1 >= 3 and b2 >= 3
+        order by household_id  -- A fixed order keeps the resampling identical on every machine.
     """).df()
     order = ["Mostly national", "Mixed", "Mostly store brand"]
     label = lambda s: pd.cut(s, [-1, 0.3, 0.7, 2], labels=order, right=False)

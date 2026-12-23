@@ -12,7 +12,13 @@ This project was built with Claude. AI output can look right and be wrong, so no
 | Results change without anyone noticing | GitHub Actions rebuilds from source and fails if committed numbers differ |
 | Chance is reported as a finding | Every headline result has a 95% bootstrap interval |
 
-Two choices needed judgment rather than a test:
+## Mistakes these checks caught
+
+- **Results changed between machines.** The first GitHub Actions run failed because one query had no `ORDER BY`, so the random resampling started from a different row order. The fix is one line in [`analyze.py`](../analysis/analyze.py).
+- **The Power BI generator stopped running.** A quoting error broke the script, and the test suite failed before the report was used.
+- **The Tableau file passed its schema but would not open.** Opening it in Tableau Public showed three problems the schema check had missed. A valid file is not the same as a working one.
+
+## Choices that needed judgment
 
 - **Stores without promotion records are left out of the promotion analysis.** 345 of 457 stores have none. Treating "no record" as "no promotion" would have biased the comparison.
 - **Weeks with no sales are kept.** Looking only at weeks when a product sold would overstate its normal sales rate and hide weak promotions.

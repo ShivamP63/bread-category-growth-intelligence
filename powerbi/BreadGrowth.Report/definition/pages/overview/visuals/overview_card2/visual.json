@@ -83,7 +83,32 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Share change Q1 to Q4 (points)'"
+                  "Value": "'Share change, Q1 to Q4'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#22303C'"
+                    }
+                  }
                 }
               }
             }

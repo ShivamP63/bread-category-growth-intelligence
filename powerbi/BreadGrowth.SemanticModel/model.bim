@@ -132,8 +132,8 @@
           },
           {
             "name": "Share change Q1 to Q4",
-            "expression": "CALCULATE([Store-brand share], Weeks[Quarter] = \"Q4\") - CALCULATE([Store-brand share], Weeks[Quarter] = \"Q1\")",
-            "formatString": "+0.0%;-0.0%;0.0%",
+            "expression": "100 * (CALCULATE([Store-brand share], Weeks[Quarter] = \"Q4\") - CALCULATE([Store-brand share], Weeks[Quarter] = \"Q1\"))",
+            "formatString": "+0.0\" points\";-0.0\" points\";0.0\" points\"",
             "description": "Change in store-brand share, in share points."
           }
         ]
@@ -299,43 +299,46 @@
             "summarizeBy": "none"
           },
           {
-            "name": "Lift value",
+            "name": "Lift",
             "dataType": "double",
             "sourceColumn": "lift_ratio",
             "summarizeBy": "none",
-            "isHidden": true
+            "formatString": "0.00\"x\""
           },
           {
             "name": "Products",
             "dataType": "int64",
             "sourceColumn": "products",
-            "summarizeBy": "none"
+            "summarizeBy": "none",
+            "formatString": "#,0"
           },
           {
             "name": "Promoted weeks",
             "dataType": "int64",
             "sourceColumn": "promoted_weeks",
-            "summarizeBy": "none"
+            "summarizeBy": "none",
+            "formatString": "#,0"
           },
           {
             "name": "Promoted units",
             "dataType": "int64",
             "sourceColumn": "units",
-            "summarizeBy": "none"
+            "summarizeBy": "none",
+            "formatString": "#,0"
           },
           {
-            "name": "Low value",
+            "name": "95% low",
             "dataType": "double",
             "sourceColumn": "ci_low",
             "summarizeBy": "none",
-            "isHidden": true
+            "formatString": "0.00\"x\""
           },
           {
-            "name": "High value",
+            "name": "95% high",
             "dataType": "double",
             "sourceColumn": "ci_high",
             "summarizeBy": "none",
-            "isHidden": true
+            "formatString": "0.00\"x\""
           }
         ],
         "partitions": [
@@ -358,21 +361,9 @@
         "measures": [
           {
             "name": "Unit lift",
-            "expression": "AVERAGE('Promo lift'[Lift value])",
+            "expression": "AVERAGE('Promo lift'[Lift])",
             "formatString": "0.00\"x\"",
             "description": "Sales rate against the same product, store and quarter without promotion."
-          },
-          {
-            "name": "Interval low",
-            "expression": "AVERAGE('Promo lift'[Low value])",
-            "formatString": "0.00\"x\"",
-            "description": "Lower end of the 95% interval."
-          },
-          {
-            "name": "Interval high",
-            "expression": "AVERAGE('Promo lift'[High value])",
-            "formatString": "0.00\"x\"",
-            "description": "Upper end of the 95% interval."
           }
         ]
       },
@@ -419,7 +410,8 @@
             "name": "SQL households",
             "dataType": "int64",
             "sourceColumn": "buying_households",
-            "summarizeBy": "none"
+            "summarizeBy": "none",
+            "formatString": "#,0"
           },
           {
             "name": "SQL dollar share",
@@ -509,7 +501,8 @@
             "name": "Rows affected",
             "dataType": "int64",
             "sourceColumn": "rows_affected",
-            "summarizeBy": "none"
+            "summarizeBy": "none",
+            "formatString": "#,0"
           },
           {
             "name": "Treatment",

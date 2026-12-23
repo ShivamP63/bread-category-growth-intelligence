@@ -1,0 +1,33 @@
+Output of run_all.py: dbt data tests, then reconciliation tests
+
+Done. PASS=36 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=36
+PASS accepted_values_dim_product_brand_type__National__Private ........ [PASS]
+PASS accepted_values_fct_promo_panel_promo_type__No_promotion__Flyer_only__Display_only__Flyer_and_display  [PASS]
+PASS brand_shares_sum_to_one .......................................... [PASS]
+PASS fact_grain_is_unique ............................................. [PASS]
+PASS not_null_dim_household_household_id .............................. [PASS]
+PASS not_null_dim_product_product_id .................................. [PASS]
+PASS not_null_dim_product_segment ..................................... [PASS]
+PASS not_null_dim_store_store_id ...................................... [PASS]
+PASS not_null_dim_week_week ........................................... [PASS]
+PASS not_null_fct_bread_sales_product_id .............................. [PASS]
+PASS not_null_segment_map_product_type ................................. [PASS]
+PASS prices_are_plausible ............................................. [PASS]
+PASS promo_panel_grain_is_unique ...................................... [PASS]
+PASS relationships_fct_bread_sales_household_id__household_id__ref_dim_household_  [PASS]
+PASS relationships_fct_bread_sales_product_id__product_id__ref_dim_product_  [PASS]
+PASS relationships_fct_bread_sales_store_id__store_id__ref_dim_store_ . [PASS]
+PASS relationships_fct_bread_sales_week__week__ref_dim_week_ .......... [PASS]
+PASS sales_reconcile_to_source ........................................ [PASS]
+PASS unique_dim_household_household_id ................................ [PASS]
+PASS unique_dim_product_product_id .................................... [PASS]
+PASS unique_dim_store_store_id ........................................ [PASS]
+PASS unique_dim_week_week ............................................. [PASS]
+PASS unique_segment_map_product_type ................................... [PASS]
+
+tests/test_reconciliation.py::test_power_bi_files_rebuild_every_sql_metric PASSED
+tests/test_reconciliation.py::test_tableau_formulas_match_sql PASSED
+tests/test_reconciliation.py::test_tableau_package_holds_the_current_data PASSED
+tests/test_reconciliation.py::test_power_bi_visuals_only_use_fields_in_the_model PASSED
+tests/test_reconciliation.py::test_excel_summary_matches_sql PASSED
+ 5 passed 

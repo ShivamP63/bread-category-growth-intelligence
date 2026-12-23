@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "promotions_liftTable",
   "position": {
-    "x": 768,
+    "x": 688,
     "y": 104,
     "z": 0,
-    "width": 480,
-    "height": 584,
-    "tabOrder": 1808
+    "width": 560,
+    "height": 260,
+    "tabOrder": 1728
   },
   "visual": {
     "visualType": "tableEx",
@@ -48,45 +48,48 @@
             },
             {
               "field": {
-                "Measure": {
+                "Column": {
                   "Expression": {
                     "SourceRef": {
                       "Entity": "Promo lift"
                     }
                   },
-                  "Property": "Unit lift"
+                  "Property": "Lift"
                 }
               },
-              "queryRef": "Promo lift.Unit lift",
-              "nativeQueryRef": "Unit lift"
+              "queryRef": "Promo lift.Lift",
+              "nativeQueryRef": "Lift",
+              "active": true
             },
             {
               "field": {
-                "Measure": {
+                "Column": {
                   "Expression": {
                     "SourceRef": {
                       "Entity": "Promo lift"
                     }
                   },
-                  "Property": "Interval low"
+                  "Property": "95% low"
                 }
               },
-              "queryRef": "Promo lift.Interval low",
-              "nativeQueryRef": "Interval low"
+              "queryRef": "Promo lift.95% low",
+              "nativeQueryRef": "95% low",
+              "active": true
             },
             {
               "field": {
-                "Measure": {
+                "Column": {
                   "Expression": {
                     "SourceRef": {
                       "Entity": "Promo lift"
                     }
                   },
-                  "Property": "Interval high"
+                  "Property": "95% high"
                 }
               },
-              "queryRef": "Promo lift.Interval high",
-              "nativeQueryRef": "Interval high"
+              "queryRef": "Promo lift.95% high",
+              "nativeQueryRef": "95% high",
+              "active": true
             },
             {
               "field": {
@@ -107,6 +110,41 @@
         }
       }
     },
+    "objects": {
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
     "visualContainerObjects": {
       "title": [
         {
@@ -122,6 +160,31 @@
               "expr": {
                 "Literal": {
                   "Value": "'Lift with 95% interval'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#22303C'"
+                    }
+                  }
                 }
               }
             }

@@ -1,0 +1,71 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "promotions_reading",
+  "position": {
+    "x": 688,
+    "y": 380,
+    "z": 0,
+    "width": 560,
+    "height": 200,
+    "tabOrder": 4488
+  },
+  "visual": {
+    "visualType": "textbox",
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "How to read this",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#22303C",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "All six intervals stay above 1.00x, so every promotion type went with higher unit sales.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#22303C"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "The national flyer-and-display result rests on only 285 units, so its size is uncertain: 1.7x to 4.6x.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#22303C"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Those weeks also had deeper price cuts: about 44% off list, against 20% without promotion.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#22303C"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

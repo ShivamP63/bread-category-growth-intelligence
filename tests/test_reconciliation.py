@@ -51,7 +51,7 @@ def test_tableau_formulas_match_sql():
     """Run the workbook's own formulas on the data file packaged inside it."""
     q1, q4 = (METRICS.query(f"period == '{q}' and segment == 'All bread' and brand_type == 'Private'").dollar_share.item() for q in ("Q1", "Q4"))
     expected = {"total_sales": TOTAL.sales["Total"], "store_brand_share": TOTAL.dollar_share["Private"],
-                "average_price": TOTAL.avg_price["Total"], "penetration": TOTAL.penetration["Total"], "share_change": q4 - q1}
+                "average_price": TOTAL.avg_price["Total"], "penetration": TOTAL.penetration["Total"], "share_change": 100 * (q4 - q1)}
     calcs = build_workbook.CALCS[build_workbook.SALES]
     assert set(expected) == set(calcs)
     with HyperProcess(Telemetry.DO_NOT_SEND_USAGE_DATA_TO_TABLEAU, parameters={"log_config": ""}) as hyper, \
